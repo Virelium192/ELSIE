@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | ELSIE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --fg-primary: #f5f5f7;
+      --fg-secondary: #a0a0a8;
+      --accent-gold: #c9a962;
+      --accent-gold-light: #e8d5a3;
+      --accent-warm: #d4a574;
+      --glass-bg: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-highlight: rgba(255, 255, 255, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--fg-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Liquid Glass Effect */
+    .liquid-glass {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0.02) 50%,
+        rgba(255, 255, 255, 0.05) 100%
+      );
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .liquid-glass-intense {
+      background: linear-gradient(
+        135deg,
+        rgba(201, 169, 98, 0.08) 0%,
+        rgba(255, 255, 255, 0.04) 50%,
+        rgba(201, 169, 98, 0.08) 100%
+      );
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(201, 169, 98, 0.15);
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 60px rgba(201, 169, 98, 0.05),
+        inset 0 1px 0 rgba(201, 169, 98, 0.2);
+    }
+
+    /* Animated Background */
+    .hero-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(201, 169, 98, 0.3) 0%, transparent 70%);
+      top: -200px;
+      right: -100px;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(212, 165, 116, 0.25) 0%, transparent 70%);
+      bottom: 10%;
+      left: -100px;
+      animation-delay: -7s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(201, 169, 98, 0.2) 0%, transparent 70%);
+      top: 40%;
+      right: 10%;
+      animation-delay: -14s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(30px, -30px) scale(1.05); }
+      50% { transform: translate(-20px, 20px) scale(0.95); }
+      75% { transform: translate(20px, 30px) scale(1.02); }
+    }
+
+    /* Grid Pattern */
+    .grid-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background-image: 
+        linear-gradient(rgba(201, 169, 98, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 169, 98, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+    }
+
+    /* Navigation */
+    .nav-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-container.scrolled {
+      padding: 0.75rem 2rem;
+    }
+
+    .nav-container.scrolled .nav-inner {
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      border-radius: 100px;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--fg-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--fg-primary);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      width: 28px;
+      height: 20px;
+      position: relative;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      display: block;
+      position: absolute;
+      height: 1.5px;
+      width: 100%;
+      background: var(--fg-primary);
+      border-radius: 2px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hamburger span:nth-child(1) { top: 0; }
+    .hamburger span:nth-child(2) { top: 9px; width: 70%; }
+    .hamburger span:nth-child(3) { top: 18px; width: 85%; }
+
+    .hamburger.active span:nth-child(1) {
+      top: 9px;
+      transform: rotate(45deg);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    .hamburger.active span:nth-child(3) {
+      top: 9px;
+      width: 100%;
+      transform: rotate(-45deg);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 10, 15, 0.98);
+      backdrop-filter: blur(30px);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-menu.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-menu-link {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 500;
+      color: var(--fg-secondary);
+      margin: 1rem 0;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-menu.active .mobile-menu-link {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-menu-link:hover {
+      color: var(--accent-gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10rem 2rem 4rem;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 10vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Section Styling */
+    .section {
+      padding: 4rem 2rem;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      color: var(--accent-gold);
+    }
+
+    /* Policy Content Styling */
+    .policy-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .policy-card {
+      padding: 2.5rem;
+      border-radius: 24px;
+      margin-bottom: 2rem;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .policy-card:hover {
+      box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(201, 169, 98, 0.03);
+    }
+
+    .policy-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .policy-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--fg-secondary);
+    }
+
+    .policy-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(201, 169, 98, 0.1) 0%, rgba(201, 169, 98, 0.03) 100%);
+      border-left: 3px solid var(--accent-gold);
+      padding: 1.5rem;
+      border-radius: 0 12px 12px 0;
+      margin: 1.5rem 0;
+    }
+
+    /* CTA Button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-warm) 100%);
+      color: var(--bg-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(201, 169, 98, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--glass-border);
+      background: rgba(10, 10, 15, 0.5);
+    }
+
+    /* Table of Contents */
+    .toc-link {
+      color: var(--fg-secondary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      display: block;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .toc-link:hover {
+      color: var(--accent-gold);
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-inner {
+        padding: 0.75rem 1rem;
+      }
+      
+      .section {
+        padding: 3rem 1rem;
+      }
+
+      .hero {
+        padding: 8rem 1rem 3rem;
+      }
+
+      .policy-card {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Focus States */
+    :focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    /* Last Updated Badge */
+    .update-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(201, 169, 98, 0.1);
+      border: 1px solid rgba(201, 169, 98, 0.2);
+      border-radius: 100px;
+      font-size: 0.875rem;
+      color: var(--accent-gold);
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-pattern"></div>
+
+  <!-- Navigation -->
+  <nav class="nav-container" id="navbar">
+    <div class="nav-inner liquid-glass">
+      <div class="flex items-center justify-between">
+        <a href="index.html" class="font-display text-2xl font-semibold tracking-wide">
+          <span class="text-[var(--accent-gold)]">ELSIE</span>
+        </a>
+        
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="index.html#features" class="nav-link">Features</a>
+          <a href="how-it-works.html" class="nav-link">How It Works</a>
+          <a href="funding.html" class="nav-link">Funding</a>
+          <button class="btn-primary text-sm py-2 px-4">Get Started</button>
+        </div>
+
+        <div class="hamburger md:hidden" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mobile-menu-link">Home</a>
+    <a href="index.html#features" class="mobile-menu-link">Features</a>
+    <a href="how-it-works.html" class="mobile-menu-link">How It Works</a>
+    <a href="funding.html" class="mobile-menu-link">Funding</a>
+    <button class="btn-primary mt-8">Get Started</button>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="reveal mb-6">
+        <span class="update-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Last Updated: January 2025
+        </span>
+      </div>
+      
+      <h1 class="hero-title reveal reveal-delay-1 mb-6">
+        Privacy Policy
+      </h1>
+      
+      <p class="reveal reveal-delay-2 text-lg text-[var(--fg-secondary)] max-w-2xl mx-auto">
+        Your trust is the foundation of our learning ecosystem. 
+        This policy outlines how we protect and handle your data with the utmost care.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="section">
+    <div class="policy-content">
+      
+      <!-- Introduction -->
+      <div class="policy-card liquid-glass reveal">
+        <h2 class="section-title">Introduction</h2>
+        <p class="text-[var(--fg-secondary)] mb-4">
+          ELSIE ("we," "our," or "us") is committed to protecting the privacy of our users. 
+          This Privacy Policy explains how we collect, use, disclose, and safeguard your information 
+          when you use our AI-powered learning platform.
+        </p>
+        <div class="highlight-box">
+          <p class="text-sm text-[var(--fg-primary)]">
+            <strong>Key Principle:</strong> We believe your data belongs to you. 
+            We collect only what is necessary to provide you with a world-class, 
+            personalized learning experience.
+          </p>
+        </div>
+      </div>
+
+      <!-- Information We Collect -->
+      <div class="policy-card liquid-glass reveal">
+        <h2 class="section-title">1. Information We Collect</h2>
+        
+        <h3 class="font-medium text-[var(--fg-primary)] mb-3 mt-6">Personal Information</h3>
+        <ul class="policy-list">
+          <li>Name, email address, and contact details</li>
+          <li>Educational background and professional history</li>
+          <li>Learning goals, preferences, and skill assessments</li>
+          <li>Payment information for funding and subscriptions</li>
+          <li>Communication preferences and history</li>
+        </ul>
+
+        <h3 class="font-medium text-[var(--fg-primary)] mb-3 mt-6">Automatically Collected Data</h3>
+        <ul class="policy-list">
+          <li>Learning behavior and engagement patterns</li>
+          <li>Performance metrics and skill progression data</li>
+          <li>Device information and IP address</li>
+          <li>Usage statistics and feature interactions</li>
+          <li>Cognitive load indicators and learning style signals</li>
+        </ul>
+
+        <h3 class="font-medium text-[var(--fg-primary)] mb-3 mt-6">AI-Generated Insights</h3>
+        <ul class="policy-list">
+          <li>Skill gap analysis and competency mapping</li>
+          <li>Personalized curriculum recommendations</li>
+          <li>Learning style assessments</li>
+          <li>Career path predictions and earning potential estimates</li>
+        </ul>
+      </div>
+
+      <!-- How We Use Information -->
+      <div class="policy-card liquid-glass reveal">
+        <h2 class="section-title">2. How We Use Your Information</h2>
+        <p class="text-[var(--fg-secondary)] mb-4">
+          We use your information to provide, maintain, and improve our services:
+        </p>
+        
+        <ul class="policy-list">
+          <li><strong>Personalized Learning:</strong> Create adaptive curriculum paths tailored to your goals and learning style</li>
+          <li><strong>AI Coaching:</strong> Power the 24/7 AI Learning Coach with context about your progress</li>
+          <li><strong>Skill Validation:</strong> Generate portfolios, credentials, and Skill NFTs</li>
+          <li><strong>Funding Assessment:</strong> Evaluate eligibility for ISAs, micro-loans, and scholarships</li>
+          <li><strong>Career Matching:</strong> Connect you with relevant employers and opportunities</li>
+          <li><strong>Platform Improvement:</strong> Enhance our algorithms and user experience</li>
+          <li><strong>Communication:</strong> Send updates, progress reports, and support messages</li>
+          <li><strong>Security:</strong> Detect fraud, prevent abuse, and protect your account</li>
+        </ul>
+      </div>
+
+      <!-- Data Sharing -->
+      <div class="policy-card liquid-glass reveal">
+        <h2 class="section-title">3. Data Sharing & Disclosure</h2>
+        <p class="text-[var(--fg-secondary)] mb-4">
+          We do not sell your personal data. We share information only in these circumstances:
+        </p>
+        
+        <ul class="policy-list">
+          <li><strong>With Your Consent:</strong> When you authorize sharing with employers or sponsors</li>
+          <li><strong>Service Providers:</strong> Trusted partners who help us operate (payment processors, cloud hosting)</li>
+          <li><strong>Funding Partners:</strong> To facilitate ISAs, loans, and scholarship applications</li>
+          <li><strong>Employer Network:</strong> Only when you opt-in to job matching services</li>
+          <li><strong>Legal Requirements:</strong> When required by law or to protect rights and safety</li>
+          <li><strong>Business Transfers:</strong> In connection with merger, acquisition, or sale of assets</li>
+        </ul>
+
+        <div class="highlight-box">
+          <p class="text-sm text-[var(--fg-primary)]">
+            <strong>Your Control:</strong> You decide if your skill profile is visible to employers. 
+            Your detailed learning data is never shared without explicit permission.
+          </p>
+        </div>
+      </div>
+
+      <!-- AI & Data -->
+      <div class="policy-card liquid-glass reveal">
+        <h2 class="section-title">4. AI Systems & Your Data</h2>
+        <p class="text-[var(--fg-secondary)] mb-4">
+          Our AI-powered features require data to function effectively. Here's how we handle this:
+        </p>
+        
+        <ul class="policy-list">
+          <li><strong>Training Data:</strong> Aggregated, anonymized data may be used to improve our AI models</li>
+          <li><strong>Personalization:</strong> Your individual data trains your personal learning model only</li>
+          <li><strong>Digital Twin:</strong> Your AI learning twin is private and controlled by you</li>
+          <li><strong>Emotion Detection:</strong> If enabled, emotional data is processed locally when possible</li>
+          <li><strong>Behavioral Analysis:</strong> Used to detect confusion and prevent burnout, not for surveillance</li>
+        </ul>
+
+        <p class="text-[var(--fg-secondary)] mt-4">
+          You can opt out of AI-powered features at any time in your account settings. 
+          This may limit certain personalization capabilities.
+        </p>
+      </div>
+
+      <!-- Data Security -->
+      <div class="policy-card liquid-glass reveal">
+        <h2 class="section-title">5. Data Security</h2>
+        <p class="text-[var(--fg-secondary)] mb-4">
+          We implement enterprise-grade security measures:
+        </p>
+        
+        <ul class="policy-list">
+          <li>End-to-end encryption for all sensitive data transmission</li>
+          <li>AES-256 encryption for data at rest</li>
+          <li>Regular security audits and penetration testing</li>
+          <li>Multi-factor authentication available for all accounts</li>
+          <li>Blockchain-based credential verification (Skill NFTs)</li>
+          <li>Strict access controls and employee training</li>
+          <li>Secure data centers with SOC 2 Type II certification</li>
+        </ul>
+      </div>
+
+      <!-- Your Rights -->
+      <div class="policy-card liquid-glass reveal">
+        <h2 class="section-title">6. Your Privacy Rights</h2>
+        <p class="text-[var(--fg-secondary)] mb-4">
+          You have comprehensive rights over your data:
+        </p>
+        
+        <ul class="policy-list">
+          <li><strong>Access:</strong> Request a copy of all data we hold about you</li>
+          <li><strong>Correction:</strong> Update or correct inaccurate information</li>
+          <li><strong>Deletion:</strong> Request deletion of your data (subject to legal requirements)</li>
+          <li><strong>Portability:</strong> Export your learning data and credentials</li>
+          <li><strong>Opt-Out:</strong> Decline data sharing with third parties</li>
+          <li><strong>Restriction:</strong> Limit how we process your data</li>
+          <li><strong>Objection:</strong> Object to processing based on legitimate interests</li>
+        </ul>
+
+        <p class="text-[var(--fg-secondary)] mt-4">
+          To exercise these rights, contact us at <span class="text-[var(--accent-gold)]">privacy@elsie.ai</span> 
+          or use the Privacy Settings in your dashboard.
+        </p>
+      </div>
+
+      <!-- Data Retention -->
+      <div class="policy-card liquid-glass reveal">
+        <h2 class="section-title">7. Data Retention</h2>
+        <p class="text-[var(--fg-secondary)] mb-4">
+          We retain your data as follows:
+        </p>
+        
+        <ul class="policy-list">
+          <li><strong>Active Accounts:</strong> All data retained while your account is active</li>
+          <li><strong>Credentials:</strong> Skill NFTs and certifications stored indefinitely on blockchain</li>
+          <li><strong>Financial Records:</strong> 7 years after last transaction (legal requirement)</li>
+          <li><strong>Closed Accounts:</strong> Deleted within 90 days, except anonymized analytics</li>
+          <li><strong>Backups:</strong> Secure backups retained for 1 year, then purged</li>
+        </ul>
+      </div>
+
+      <!-- International -->
+      <div class="policy-card liquid-glass reveal">
+        <h2 class="section-title">8. International Data Transfers</h2>
+        <p class="text-[var(--fg-secondary)] mb-4">
+          As a global platform, your data may be transferred across borders:
+        </p>
+        
+        <ul class="policy-list">
+          <li>We use Standard Contractual Clauses (SCCs) for EU data transfers</li>
+          <li>Data processing agreements with all international partners</li>
+          <li>Regional data centers to minimize unnecessary transfers</li>
+          <li>Compliance with GDPR, CCPA, and other regional privacy laws</li>
+        </ul>
+      </div>
+
+      <!-- Cookies -->
+      <div class="policy-card liquid-glass reveal">
+        <h2 class="section-title">9. Cookies & Tracking</h2>
+        <p class="text-[var(--fg-secondary)] mb-4">
+          We use cookies and similar technologies for:
+        </p>
+        
+        <ul class="policy-list">
+          <li><strong>Essential:</strong> Authentication, security, basic functionality</li>
+          <li><strong>Functional:</strong> Remembering preferences and settings</li>
+          <li><strong>Analytics:</strong> Understanding platform usage (anonymized)</li>
+          <li><strong>Marketing:</strong> Only with your explicit consent</li>
+        </ul>
+
+        <p class="text-[var(--fg-secondary)] mt-4">
+          You can manage cookie preferences through your browser settings or our Cookie Manager.
+        </p>
+      </div>
+
+      <!-- Children -->
+      <div class="policy-card liquid-glass reveal">
+        <h2 class="section-title">10. Children's Privacy</h2>
+        <p class="text-[var(--fg-secondary)]">
+          ELSIE is designed for learners aged 16 and above. We do not knowingly collect data from children 
+          under 16. If we become aware that we have collected personal information from a child under 16, 
+          we will take steps to delete that information promptly.
+        </p>
+      </div>
+
+      <!-- Updates -->
+      <div class="policy-card liquid-glass reveal">
+        <h2 class="section-title">11. Policy Updates</h2>
+        <p class="text-[var(--fg-secondary)]">
+          We may update this policy periodically. We will notify you of significant changes via email 
+          and in-app notification at least 30 days before they take effect. Continued use of ELSIE 
+          after changes constitutes acceptance of the updated policy.
+        </p>
+      </div>
+
+      <!-- Contact -->
+      <div class="policy-card liquid-glass-intense reveal">
+        <h2 class="section-title">12. Contact Us</h2>
+        <p class="text-[var(--fg-secondary)] mb-6">
+          If you have questions about this Privacy Policy or wish to exercise your rights, 
+          please contact our Data Protection Team:
+        </p>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <p class="text-[var(--fg-primary)] font-medium">Data Protection Officer</p>
+            <p class="text-[var(--fg-secondary)] text-sm mt-1">dpo@elsie.ai</p>
+          </div>
+          <div>
+            <p class="text-[var(--fg-primary)] font-medium">Privacy Inquiries</p>
+            <p class="text-[var(--fg-secondary)] text-sm mt-1">privacy@elsie.ai</p>
+          </div>
+          <div>
+            <p class="text-[var(--fg-primary)] font-medium">Legal Address</p>
+            <p class="text-[var(--fg-secondary)] text-sm mt-1">ELSIE Technologies Inc.<br>100 Innovation Drive<br>San Francisco, CA 94105</p>
+          </div>
+          <div>
+            <p class="text-[var(--fg-primary)] font-medium">Response Time</p>
+            <p class="text-[var(--fg-secondary)] text-sm mt-1">We respond to all privacy requests within 48 hours</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="section py-16">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-12 mb-12">
+        <div>
+          <h3 class="font-display text-2xl text-[var(--accent-gold)] mb-4">ELSIE</h3>
+          <p class="text-[var(--fg-secondary)] text-sm">
+            The AI-powered learning ecosystem that adapts to you.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4">Platform</h4>
+          <ul class="space-y-2 text-sm text-[var(--fg-secondary)]">
+            <li><a href="index.html" class="hover:text-[var(--fg-primary)] transition-colors">Home</a></li>
+            <li><a href="index.html#features" class="hover:text-[var(--fg-primary)] transition-colors">Features</a></li>
+            <li><a href="how-it-works.html" class="hover:text-[var(--fg-primary)] transition-colors">How It Works</a></li>
+            <li><a href="funding.html" class="hover:text-[var(--fg-primary)] transition-colors">Funding</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4">Legal</h4>
+          <ul class="space-y-2 text-sm text-[var(--fg-secondary)]">
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors text-[var(--accent-gold)]">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Cookie Policy</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">GDPR Compliance</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4">Connect</h4>
+          <ul class="space-y-2 text-sm text-[var(--fg-secondary)]">
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Twitter</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">LinkedIn</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">GitHub</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-[var(--glass-border)] pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-sm text-[var(--fg-secondary)]">
+          2025 ELSIE Technologies Inc. All rights reserved.
+        </p>
+        <div class="flex gap-6 text-sm text-[var(--fg-secondary)]">
+          <a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Privacy</a>
+          <a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Terms</a>
+          <a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize variables
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navbar = document.getElementById('navbar');
+
+    // Hamburger Menu Toggle
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    });
+
+    // Mobile Menu Links
+    document.querySelectorAll('.mobile-menu-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Keyboard support
+    hamburger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        hamburger.click();
+      }
+    });
+
+    // Scroll Effects
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Intersection Observer for Reveal Animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    // Observe all reveal elements
+    document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Parallax effect for orbs
+    document.addEventListener('mousemove', (e) => {
+      const orbs = document.querySelectorAll('.orb');
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      
+      orbs.forEach((orb, index) => {
+        const speed = (index + 1) * 20;
+        const xOffset = (x - 0.5) * speed;
+        const yOffset = (y - 0.5) * speed;
+        orb.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Reduced motion check
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (prefersReducedMotion.matches) {
+      document.querySelectorAll('.orb').forEach(el => {
+        el.style.animation = 'none';
+      });
+    }
+  </script>
+</body>
+</html>

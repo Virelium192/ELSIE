@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Use - ELSIE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --fg-primary: #f5f5f7;
+      --fg-secondary: #a0a0a8;
+      --accent-gold: #c9a962;
+      --accent-gold-light: #e8d5a3;
+      --accent-warm: #d4a574;
+      --glass-bg: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-highlight: rgba(255, 255, 255, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--fg-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Liquid Glass Effect */
+    .liquid-glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.05) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .liquid-glass-intense {
+      background: linear-gradient(135deg, rgba(201, 169, 98, 0.08) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(201, 169, 98, 0.08) 100%);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(201, 169, 98, 0.15);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 60px rgba(201, 169, 98, 0.05), inset 0 1px 0 rgba(201, 169, 98, 0.2);
+    }
+
+    /* Animated Background */
+    .hero-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(201, 169, 98, 0.3) 0%, transparent 70%);
+      top: -200px;
+      right: -100px;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(212, 165, 116, 0.25) 0%, transparent 70%);
+      bottom: 20%;
+      left: -100px;
+      animation-delay: -7s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(201, 169, 98, 0.2) 0%, transparent 70%);
+      top: 60%;
+      left: 40%;
+      animation-delay: -14s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(30px, -30px) scale(1.05); }
+      50% { transform: translate(-20px, 20px) scale(0.95); }
+      75% { transform: translate(20px, 30px) scale(1.02); }
+    }
+
+    /* Grid Pattern */
+    .grid-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background-image: linear-gradient(rgba(201, 169, 98, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(201, 169, 98, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+    }
+
+    /* Navigation */
+    .nav-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-container.scrolled {
+      padding: 0.75rem 2rem;
+    }
+
+    .nav-container.scrolled .nav-inner {
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      border-radius: 100px;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--fg-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover { color: var(--fg-primary); }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Hamburger Menu */
+    .hamburger {
+      width: 28px;
+      height: 20px;
+      position: relative;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      display: block;
+      position: absolute;
+      height: 1.5px;
+      width: 100%;
+      background: var(--fg-primary);
+      border-radius: 2px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hamburger span:nth-child(1) { top: 0; }
+    .hamburger span:nth-child(2) { top: 9px; width: 70%; }
+    .hamburger span:nth-child(3) { top: 18px; width: 85%; }
+
+    .hamburger.active span:nth-child(1) { top: 9px; transform: rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; transform: translateX(-20px); }
+    .hamburger.active span:nth-child(3) { top: 9px; width: 100%; transform: rotate(-45deg); }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 10, 15, 0.98);
+      backdrop-filter: blur(30px);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-menu.active { opacity: 1; visibility: visible; }
+
+    .mobile-menu-link {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 500;
+      color: var(--fg-secondary);
+      margin: 1rem 0;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-menu.active .mobile-menu-link { opacity: 1; transform: translateY(0); }
+    .mobile-menu-link:hover { color: var(--accent-gold); }
+
+    /* Hero Section */
+    .hero {
+      min-height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10rem 2rem 4rem;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 10vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Section Styling */
+    .section {
+      padding: 4rem 2rem;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: var(--accent-gold);
+    }
+
+    /* Legal Document Styling */
+    .legal-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .legal-section {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .legal-section:last-child {
+      border-bottom: none;
+    }
+
+    .legal-text {
+      color: var(--fg-secondary);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .legal-text p {
+      margin-bottom: 1rem;
+    }
+
+    .legal-list {
+      list-style: none;
+      margin: 1rem 0;
+      padding-left: 0;
+    }
+
+    .legal-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--fg-secondary);
+    }
+
+    .legal-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      opacity: 0.6;
+    }
+
+    .highlight-box {
+      background: rgba(201, 169, 98, 0.05);
+      border-left: 2px solid var(--accent-gold);
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .highlight-box p {
+      color: var(--fg-primary);
+      font-size: 0.9rem;
+    }
+
+    /* Table of Contents Sidebar */
+    .toc-sidebar {
+      position: sticky;
+      top: 120px;
+      padding: 1.5rem;
+      border-radius: 16px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 0.5rem 0;
+      color: var(--fg-secondary);
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border-left: 2px solid transparent;
+      padding-left: 1rem;
+    }
+
+    .toc-link:hover, .toc-link.active {
+      color: var(--accent-gold);
+      border-left-color: var(--accent-gold);
+    }
+
+    /* CTA Button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-warm) 100%);
+      color: var(--bg-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(201, 169, 98, 0.3); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--glass-border);
+      background: rgba(10, 10, 15, 0.5);
+    }
+
+    /* Floating animation */
+    .float-element {
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .toc-sidebar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-inner { padding: 0.75rem 1rem; }
+      .section { padding: 2rem 1rem; }
+      .hero { padding: 8rem 1rem 3rem; }
+      .legal-section { margin-bottom: 2rem; padding-bottom: 1.5rem; }
+    }
+
+    /* Focus States */
+    :focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+
+    /* Last Updated Badge */
+    .update-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(201, 169, 98, 0.1);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-pattern"></div>
+
+  <!-- Navigation -->
+  <nav class="nav-container" id="navbar">
+    <div class="nav-inner liquid-glass">
+      <div class="flex items-center justify-between">
+        <a href="index.html" class="font-display text-2xl font-semibold tracking-wide">
+          <span class="text-[var(--accent-gold)]">ELSIE</span>
+        </a>
+        
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="index.html#features" class="nav-link">Features</a>
+          <a href="funding.html" class="nav-link">Funding</a>
+          <a href="impact.html" class="nav-link">Impact</a>
+          <button class="btn-primary text-sm py-2 px-4">Get Started</button>
+        </div>
+
+        <div class="hamburger md:hidden" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mobile-menu-link">Home</a>
+    <a href="index.html#features" class="mobile-menu-link">Features</a>
+    <a href="funding.html" class="mobile-menu-link">Funding</a>
+    <a href="impact.html" class="mobile-menu-link">Impact</a>
+    <button class="btn-primary mt-8">Get Started</button>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="reveal mb-6">
+        <span class="update-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Last Updated: January 2025
+        </span>
+      </div>
+      
+      <h1 class="hero-title reveal reveal-delay-1 mb-6">
+        Terms of <span class="text-[var(--accent-gold)]">Use</span>
+      </h1>
+      
+      <p class="reveal reveal-delay-2 text-lg text-[var(--fg-secondary)] max-w-2xl mx-auto">
+        Please read these terms carefully before using the ELSIE platform. 
+        By accessing our services, you agree to be bound by these agreements.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="section">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-4 gap-8">
+        
+        <!-- Table of Contents Sidebar -->
+        <div class="lg:col-span-1">
+          <div class="toc-sidebar liquid-glass reveal">
+            <h4 class="font-display text-lg mb-4 text-[var(--fg-primary)]">Contents</h4>
+            <nav>
+              <a href="#acceptance" class="toc-link">1. Acceptance of Terms</a>
+              <a href="#description" class="toc-link">2. Service Description</a>
+              <a href="#accounts" class="toc-link">3. User Accounts</a>
+              <a href="#privacy" class="toc-link">4. Privacy & Data</a>
+              <a href="#intellectual" class="toc-link">5. Intellectual Property</a>
+              <a href="#funding" class="toc-link">6. Funding Terms</a>
+              <a href="#conduct" class="toc-link">7. User Conduct</a>
+              <a href="#certifications" class="toc-link">8. Certifications</a>
+              <a href="#termination" class="toc-link">9. Termination</a>
+              <a href="#disclaimer" class="toc-link">10. Disclaimer</a>
+              <a href="#changes" class="toc-link">11. Changes to Terms</a>
+              <a href="#contact" class="toc-link">12. Contact Us</a>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Legal Content -->
+        <div class="lg:col-span-3">
+          <div class="legal-content liquid-glass-intense rounded-3xl p-8 md:p-12 reveal">
+            
+            <!-- Section 1 -->
+            <div class="legal-section" id="acceptance">
+              <h2 class="section-title">1. Acceptance of Terms</h2>
+              <div class="legal-text">
+                <p>
+                  Welcome to ELSIE. By accessing or using our AI-powered learning platform, mobile applications, 
+                  or any related services (collectively, the "Services"), you agree to be bound by these Terms 
+                  of Use ("Terms"). If you do not agree to these Terms, you may not access or use the Services.
+                </p>
+                <div class="highlight-box">
+                  <p>
+                    <strong>Important:</strong> These Terms constitute a legally binding agreement between you 
+                    and ELSIE Technologies Inc. regarding your use of the Services.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="legal-section" id="description">
+              <h2 class="section-title">2. Description of Service</h2>
+              <div class="legal-text">
+                <p>
+                  ELSIE provides an AI-powered personalized learning ecosystem that includes but is not limited to:
+                </p>
+                <ul class="legal-list">
+                  <li>AI-powered personalized learning paths and adaptive curriculum</li>
+                  <li>Skill-gap analysis and career pathfinding tools</li>
+                  <li>Income-share agreements (ISA) and educational funding options</li>
+                  <li>Skill validation, certification, and blockchain credential verification</li>
+                  <li>VR/AR learning simulations and AI coaching</li>
+                  <li>Global community features and peer-to-peer skill trading</li>
+                  <li>Employer matching and career placement services</li>
+                </ul>
+                <p>
+                  Our services are designed for global access, supporting offline learning, low-data modes, 
+                  and accessibility features to ensure education reaches everyone, everywhere.
+                </p>
+              </div>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="legal-section" id="accounts">
+              <h2 class="section-title">3. User Accounts</h2>
+              <div class="legal-text">
+                <p>
+                  To access certain features of the Services, you must create an account. You agree to:
+                </p>
+                <ul class="legal-list">
+                  <li>Provide accurate, current, and complete information during registration</li>
+                  <li>Maintain and promptly update your account information</li>
+                  <li>Maintain the security of your password and accept all risks of unauthorized access</li>
+                  <li>Notify us immediately if you discover any unauthorized use of your account</li>
+                  <li>Use your real identity; anonymous or fraudulent accounts are prohibited</li>
+                </ul>
+                <p>
+                  We reserve the right to suspend or terminate accounts that violate these Terms or 
+                  exhibit suspicious activity, including but not limited to cheating, fraud, or abuse 
+                  of our AI systems.
+                </p>
+              </div>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="legal-section" id="privacy">
+              <h2 class="section-title">4. Privacy and Data Protection</h2>
+              <div class="legal-text">
+                <p>
+                  Your privacy is critical to us. Our collection and use of personal information is 
+                  governed by our Privacy Policy. By using the Services, you consent to:
+                </p>
+                <ul class="legal-list">
+                  <li>Collection of learning data to personalize your educational experience</li>
+                  <li>AI analysis of your performance, cognitive patterns, and learning style</li>
+                  <li>Storage of credentials and certifications on blockchain networks</li>
+                  <li>Sharing of anonymized data with research partners and employers (with consent)</li>
+                  <li>Cross-border data transfers as necessary for global service delivery</li>
+                </ul>
+                <div class="highlight-box">
+                  <p>
+                    ELSIE complies with GDPR, CCPA, and other global data protection regulations. 
+                    You retain ownership of your learning data and can request deletion at any time.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 5 -->
+            <div class="legal-section" id="intellectual">
+              <h2 class="section-title">5. Intellectual Property</h2>
+              <div class="legal-text">
+                <p>
+                  The Services and its original content, features, and functionality are owned by 
+                  ELSIE Technologies Inc. and are protected by international copyright, trademark, 
+                  patent, trade secret, and other intellectual property laws.
+                </p>
+                <p>
+                  <strong>Your Content:</strong> You retain ownership of content you submit, including 
+                  projects, portfolios, and learning materials. By posting content, you grant ELSIE a 
+                  worldwide, non-exclusive, royalty-free license to use, reproduce, and display such 
+                  content within the Services.
+                </p>
+                <p>
+                  <strong>Skill NFTs:</strong> Skill NFTs minted on our platform represent verified 
+                  competencies. Ownership of a Skill NFT does not grant rights to ELSIE's underlying 
+                  intellectual property.
+                </p>
+              </div>
+            </div>
+
+            <!-- Section 6 -->
+            <div class="legal-section" id="funding">
+              <h2 class="section-title">6. Funding and Financial Terms</h2>
+              <div class="legal-text">
+                <p>
+                  ELSIE offers various funding options, including Income-Share Agreements (ISAs), 
+                  micro-loans, and scholarship matching. These are subject to separate agreements:
+                </p>
+                <ul class="legal-list">
+                  <li><strong>ISAs:</strong> You agree to pay a percentage of future income as defined 
+                  in your ISA contract. Payments are triggered when income exceeds the defined threshold.</li>
+                  <li><strong>Micro-Loans:</strong> Approved based on AI-predicted ROI. Repayment terms 
+                  are defined in your loan agreement.</li>
+                  <li><strong>Scholarships:</strong> Awarded based on eligibility criteria; may require 
+                  maintaining academic performance standards.</li>
+                  <li><strong>Employer-Funded:</strong> Subject to employment commitments; early exit 
+                  may trigger repayment clauses.</li>
+                </ul>
+                <div class="highlight-box">
+                  <p>
+                    Failure to meet financial obligations may result in credential suspension, 
+                    credit reporting, and legal action as permitted by applicable law.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 7 -->
+            <div class="legal-section" id="conduct">
+              <h2 class="section-title">7. User Conduct</h2>
+              <div class="legal-text">
+                <p>You agree not to:</p>
+                <ul class="legal-list">
+                  <li>Use the Services for any unlawful purpose or in violation of any laws</li>
+                  <li>Attempt to circumvent our Anti-Cheat Behavioral AI or manipulate assessments</li>
+                  <li>Share credentials, allow others to complete courses on your behalf, or plagiarize</li>
+                  <li>Reverse engineer, decompile, or attempt to extract source code from our AI systems</li>
+                  <li>Harass, discriminate against, or harm other learners or staff</li>
+                  <li>Create bots, scripts, or automated systems to interact with the platform</li>
+                  <li>Exploit bugs or vulnerabilities; report them to security@elsie.ai instead</li>
+                  <li>Misrepresent skills, credentials, or identity on your profile</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Section 8 -->
+            <div class="legal-section" id="certifications">
+              <h2 class="section-title">8. Certifications and Credentials</h2>
+              <div class="legal-text">
+                <p>
+                  ELSIE certifications are competency-based and verified through:
+                </p>
+                <ul class="legal-list">
+                  <li>Project-based assessments evaluated by AI and human reviewers</li>
+                  <li>Live skill demonstrations with anti-cheat monitoring</li>
+                  <li>Employer-verified skill badges and blockchain credential verification</li>
+                </ul>
+                <p>
+                  Certifications may be revoked if obtained through fraud, cheating, or if skill 
+                  decay is detected without successful re-certification. We maintain a public 
+                  registry of valid credentials for employer verification.
+                </p>
+              </div>
+            </div>
+
+            <!-- Section 9 -->
+            <div class="legal-section" id="termination">
+              <h2 class="section-title">9. Termination</h2>
+              <div class="legal-text">
+                <p>
+                  We may terminate or suspend your account and access to the Services immediately, 
+                  without prior notice, for any reason, including breach of these Terms.
+                </p>
+                <p>
+                  Upon termination:
+                </p>
+                <ul class="legal-list">
+                  <li>Your right to use the Services will immediately cease</li>
+                  <li>We may delete your account and associated data (subject to legal retention requirements)</li>
+                  <li>Outstanding financial obligations under ISAs or loans remain in effect</li>
+                  <li>Earned credentials may be suspended pending review of conduct</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Section 10 -->
+            <div class="legal-section" id="disclaimer">
+              <h2 class="section-title">10. Disclaimer of Warranties</h2>
+              <div class="legal-text">
+                <p>
+                  THE SERVICES ARE PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, 
+                  EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, 
+                  FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+                </p>
+                <p>
+                  We do not guarantee:
+                </p>
+                <ul class="legal-list">
+                  <li>Specific learning outcomes or career placement results</li>
+                  <li>Uninterrupted or error-free access to the platform</li>
+                  <li>Accuracy of AI-generated recommendations or translations</li>
+                  <li>Compatibility with all devices or operating systems</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Section 11 -->
+            <div class="legal-section" id="changes">
+              <h2 class="section-title">11. Changes to Terms</h2>
+              <div class="legal-text">
+                <p>
+                  We reserve the right to modify these Terms at any time. We will notify users of 
+                  material changes via email and in-app notification at least 30 days before changes 
+                  take effect.
+                </p>
+                <p>
+                  Your continued use of the Services after changes become effective constitutes 
+                  acceptance of the revised Terms. If you disagree with changes, you must stop 
+                  using the Services.
+                </p>
+              </div>
+            </div>
+
+            <!-- Section 12 -->
+            <div class="legal-section" id="contact">
+              <h2 class="section-title">12. Contact Us</h2>
+              <div class="legal-text">
+                <p>
+                  If you have questions about these Terms, please contact our legal team:
+                </p>
+                <div class="highlight-box">
+                  <p>
+                    <strong>ELSIE Technologies Inc.</strong><br>
+                    Legal Department<br>
+                    Email: legal@elsie.ai<br>
+                    Address: Global Innovation Hub, San Francisco, CA 94105
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Note -->
+            <div class="mt-8 pt-6 border-t border-[var(--glass-border)] text-center">
+              <p class="text-sm text-[var(--fg-secondary)]">
+                By clicking "I Accept" or using ELSIE, you acknowledge that you have read, 
+                understood, and agree to be bound by these Terms of Use.
+              </p>
+              <button class="btn-primary mt-6">
+                I Accept the Terms
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="section py-16">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-12 mb-12">
+        <div>
+          <h3 class="font-display text-2xl text-[var(--accent-gold)] mb-4">ELSIE</h3>
+          <p class="text-[var(--fg-secondary)] text-sm">
+            The AI-powered learning ecosystem that adapts to you.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4">Platform</h4>
+          <ul class="space-y-2 text-sm text-[var(--fg-secondary)]">
+            <li><a href="index.html" class="hover:text-[var(--fg-primary)] transition-colors">Home</a></li>
+            <li><a href="index.html#features" class="hover:text-[var(--fg-primary)] transition-colors">Features</a></li>
+            <li><a href="funding.html" class="hover:text-[var(--fg-primary)] transition-colors">Funding</a></li>
+            <li><a href="impact.html" class="hover:text-[var(--fg-primary)] transition-colors">Impact</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4">Legal</h4>
+          <ul class="space-y-2 text-sm text-[var(--fg-secondary)]">
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors text-[var(--accent-gold)]">Terms of Use</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Cookie Policy</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">ISA Agreement</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4">Connect</h4>
+          <ul class="space-y-2 text-sm text-[var(--fg-secondary)]">
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Twitter</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">LinkedIn</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">GitHub</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-[var(--glass-border)] pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-sm text-[var(--fg-secondary)]">
+          2025 ELSIE Technologies Inc. All rights reserved.
+        </p>
+        <div class="flex gap-6 text-sm text-[var(--fg-secondary)]">
+          <a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Privacy</a>
+          <a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Terms</a>
+          <a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize variables
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navbar = document.getElementById('navbar');
+
+    // Hamburger Menu Toggle
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    });
+
+    // Mobile Menu Links
+    document.querySelectorAll('.mobile-menu-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Keyboard support
+    hamburger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        hamburger.click();
+      }
+    });
+
+    // Scroll Effects
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      // Update active TOC link
+      const sections = document.querySelectorAll('.legal-section');
+      const tocLinks = document.querySelectorAll('.toc-link');
+      
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (window.pageYOffset >= sectionTop - 200) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      tocLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Intersection Observer
+    const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth scroll for TOC links
+    document.querySelectorAll('.toc-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href');
+        const target = document.querySelector(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Parallax effect
+    document.addEventListener('mousemove', (e) => {
+      const orbs = document.querySelectorAll('.orb');
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      
+      orbs.forEach((orb, index) => {
+        const speed = (index + 1) * 20;
+        orb.style.transform = `translate(${(x - 0.5) * speed}px, ${(y - 0.5) * speed}px)`;
+      });
+    });
+
+    // Reduced motion check
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (prefersReducedMotion.matches) {
+      document.querySelectorAll('.orb, .float-element').forEach(el => el.style.animation = 'none');
+    }
+  </script>
+</body>
+</html>

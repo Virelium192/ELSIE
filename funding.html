@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funding & Access - ELSIE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --fg-primary: #f5f5f7;
+      --fg-secondary: #a0a0a8;
+      --accent-gold: #c9a962;
+      --accent-gold-light: #e8d5a3;
+      --accent-warm: #d4a574;
+      --glass-bg: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-highlight: rgba(255, 255, 255, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--fg-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Liquid Glass Effect */
+    .liquid-glass {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0.02) 50%,
+        rgba(255, 255, 255, 0.05) 100%
+      );
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .liquid-glass-intense {
+      background: linear-gradient(
+        135deg,
+        rgba(201, 169, 98, 0.08) 0%,
+        rgba(255, 255, 255, 0.04) 50%,
+        rgba(201, 169, 98, 0.08) 100%
+      );
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(201, 169, 98, 0.15);
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 60px rgba(201, 169, 98, 0.05),
+        inset 0 1px 0 rgba(201, 169, 98, 0.2);
+    }
+
+    /* Animated Background */
+    .hero-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(201, 169, 98, 0.3) 0%, transparent 70%);
+      top: -200px;
+      right: -100px;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(212, 165, 116, 0.25) 0%, transparent 70%);
+      bottom: 20%;
+      left: -100px;
+      animation-delay: -7s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(201, 169, 98, 0.2) 0%, transparent 70%);
+      top: 60%;
+      right: 20%;
+      animation-delay: -14s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(30px, -30px) scale(1.05); }
+      50% { transform: translate(-20px, 20px) scale(0.95); }
+      75% { transform: translate(20px, 30px) scale(1.02); }
+    }
+
+    /* Grid Pattern */
+    .grid-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background-image: 
+        linear-gradient(rgba(201, 169, 98, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 169, 98, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+    }
+
+    /* Navigation */
+    .nav-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-container.scrolled {
+      padding: 0.75rem 2rem;
+    }
+
+    .nav-container.scrolled .nav-inner {
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      border-radius: 100px;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--fg-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--fg-primary);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      width: 28px;
+      height: 20px;
+      position: relative;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      display: block;
+      position: absolute;
+      height: 1.5px;
+      width: 100%;
+      background: var(--fg-primary);
+      border-radius: 2px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hamburger span:nth-child(1) { top: 0; }
+    .hamburger span:nth-child(2) { top: 9px; width: 70%; }
+    .hamburger span:nth-child(3) { top: 18px; width: 85%; }
+
+    .hamburger.active span:nth-child(1) {
+      top: 9px;
+      transform: rotate(45deg);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    .hamburger.active span:nth-child(3) {
+      top: 9px;
+      width: 100%;
+      transform: rotate(-45deg);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 10, 15, 0.98);
+      backdrop-filter: blur(30px);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-menu.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-menu-link {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 500;
+      color: var(--fg-secondary);
+      margin: 1rem 0;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-menu.active .mobile-menu-link {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-menu-link:hover {
+      color: var(--accent-gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10rem 2rem 4rem;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title .highlight {
+      background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 50%, var(--accent-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* Feature Cards */
+    .feature-card {
+      position: relative;
+      padding: 2.5rem;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(201, 169, 98, 0.1) 0%,
+        transparent 50%
+      );
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(201, 169, 98, 0.05);
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, rgba(201, 169, 98, 0.2) 0%, rgba(201, 169, 98, 0.05) 100%);
+      border: 1px solid rgba(201, 169, 98, 0.2);
+      color: var(--accent-gold);
+    }
+
+    /* Section Styling */
+    .section {
+      padding: 6rem 2rem;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      color: var(--fg-secondary);
+      font-size: 1.125rem;
+      max-width: 600px;
+    }
+
+    /* CTA Button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-warm) 100%);
+      color: var(--bg-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(201, 169, 98, 0.3);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      background: transparent;
+      color: var(--fg-primary);
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      border-radius: 100px;
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--accent-gold);
+    }
+
+    /* Stats Counter */
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--fg-primary) 0%, var(--accent-gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--glass-border);
+      background: rgba(10, 10, 15, 0.5);
+    }
+
+    /* Floating Elements */
+    .float-element {
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-inner {
+        padding: 0.75rem 1rem;
+      }
+      
+      .section {
+        padding: 4rem 1rem;
+      }
+
+      .hero {
+        padding: 8rem 1rem 4rem;
+      }
+
+      .feature-card {
+        min-height: auto;
+      }
+    }
+
+    /* Focus States */
+    :focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    /* Comparison Table Styles */
+    .comparison-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 1rem 1.5rem;
+      text-align: left;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .comparison-table th {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--accent-gold);
+    }
+
+    .comparison-table tr:hover td {
+      background: rgba(201, 169, 98, 0.03);
+    }
+
+    /* Check/X icons */
+    .icon-check {
+      color: #4ade80;
+    }
+    .icon-x {
+      color: #f87171;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-pattern"></div>
+
+  <!-- Navigation -->
+  <nav class="nav-container" id="navbar">
+    <div class="nav-inner liquid-glass">
+      <div class="flex items-center justify-between">
+        <a href="index.html" class="font-display text-2xl font-semibold tracking-wide">
+          <span class="text-[var(--accent-gold)]">ELSIE</span>
+        </a>
+        
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="index.html#features" class="nav-link">Features</a>
+          <a href="#" class="nav-link text-[var(--accent-gold)]">Funding</a>
+          <a href="index.html#impact" class="nav-link">Impact</a>
+          <button class="btn-primary text-sm py-2 px-4">Get Started</button>
+        </div>
+
+        <div class="hamburger md:hidden" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mobile-menu-link">Home</a>
+    <a href="index.html#features" class="mobile-menu-link">Features</a>
+    <a href="#" class="mobile-menu-link text-[var(--accent-gold)]">Funding</a>
+    <a href="index.html#impact" class="mobile-menu-link">Impact</a>
+    <button class="btn-primary mt-8">Get Started</button>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="max-w-6xl mx-auto text-center">
+      <div class="reveal mb-6">
+        <span class="inline-block px-4 py-2 rounded-full liquid-glass text-sm text-[var(--accent-gold)] font-medium tracking-wide">
+          Financial Inclusion Revolution
+        </span>
+      </div>
+      
+      <h1 class="hero-title reveal reveal-delay-1 mb-6">
+        Learn Now,<br>
+        <span class="highlight">Pay When You Earn</span>
+      </h1>
+      
+      <p class="reveal reveal-delay-2 text-lg md:text-xl text-[var(--fg-secondary)] max-w-2xl mx-auto mb-10 leading-relaxed">
+        Revolutionary funding models that remove financial barriers. 
+        Income-share agreements, skill-backed micro-loans, and employer partnerships 
+        ensure everyone can access world-class education.
+      </p>
+      
+      <div class="reveal reveal-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button class="btn-primary">
+          Calculate Your Funding
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+        <button class="btn-secondary">
+          Talk to Advisor
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="section">
+    <div class="max-w-6xl mx-auto">
+      <div class="liquid-glass-intense rounded-3xl p-8 md:p-12">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div class="reveal">
+            <div class="stat-number" data-count="0">0</div>
+            <div class="text-[var(--fg-secondary)] text-sm mt-2">Upfront Cost</div>
+          </div>
+          <div class="reveal reveal-delay-1">
+            <div class="stat-number" data-count="95">0</div>
+            <div class="text-[var(--fg-secondary)] text-sm mt-2">% Funded Students</div>
+          </div>
+          <div class="reveal reveal-delay-2">
+            <div class="stat-number" data-count="50">0</div>
+            <div class="text-[var(--fg-secondary)] text-sm mt-2">Partner Employers</div>
+          </div>
+          <div class="reveal reveal-delay-3">
+            <div class="stat-number" data-count="12">0</div>
+            <div class="text-[var(--fg-secondary)] text-sm mt-2">Month Payment Pause</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Feature Grid -->
+  <section class="section" id="features">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="section-title reveal">Funding Options Designed for You</h2>
+        <p class="section-subtitle reveal reveal-delay-1 mx-auto">
+          Flexible financial solutions that align with your success, not your current bank account.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- ISA Card -->
+        <div class="feature-card liquid-glass reveal">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3">Income-Share Agreements</h3>
+          <p class="text-[var(--fg-secondary)] mb-6 flex-grow">
+            Pay a fixed percentage of your income only after you're employed and earning above a threshold. No job? No payment.
+          </p>
+          <div class="text-sm text-[var(--accent-gold)]">
+            No upfront cost
+          </div>
+        </div>
+
+        <!-- Micro-Loans Card -->
+        <div class="feature-card liquid-glass reveal reveal-delay-1">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3">Skill-Backed Micro-Loans</h3>
+          <p class="text-[var(--fg-secondary)] mb-6 flex-grow">
+            Our AI predicts your learning ROI to approve loans traditional banks would reject. Your potential is your credit score.
+          </p>
+          <div class="text-sm text-[var(--accent-gold)]">
+            AI-predicted approval
+          </div>
+        </div>
+
+        <!-- Sponsorship Card -->
+        <div class="feature-card liquid-glass reveal reveal-delay-2">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3">Sponsor-a-Learner</h3>
+          <p class="text-[var(--fg-secondary)] mb-6 flex-grow">
+            Connect with donors and organizations who want to fund education for talent like you. Create your profile and get matched.
+          </p>
+          <div class="text-sm text-[var(--accent-gold)]">
+            Community-funded
+          </div>
+        </div>
+
+        <!-- Employer Funded -->
+        <div class="feature-card liquid-glass reveal">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3">Employer-Funded Learning</h3>
+          <p class="text-[var(--fg-secondary)] mb-6 flex-grow">
+            Partner companies pay for your education in exchange for a work commitment. Graduate debt-free with a job waiting.
+          </p>
+          <div class="text-sm text-[var(--accent-gold)]">
+            Job guarantee included
+          </div>
+        </div>
+
+        <!-- Scholarships -->
+        <div class="feature-card liquid-glass reveal reveal-delay-1">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="8" r="7"/>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3">Scholarship Matching AI</h3>
+          <p class="text-[var(--fg-secondary)] mb-6 flex-grow">
+            Our AI scans thousands of scholarships worldwide and auto-applies you to every match. Never miss free money again.
+          </p>
+          <div class="text-sm text-[var(--accent-gold)]">
+            Auto-application
+          </div>
+        </div>
+
+        <!-- Learn Now Pay Later -->
+        <div class="feature-card liquid-glass reveal reveal-delay-2">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3">Learn-Now-Pay-Later</h3>
+          <p class="text-[var(--fg-secondary)] mb-6 flex-grow">
+            Defer payments for up to 12 months while you learn and job hunt. Start paying only when you're ready.
+          </p>
+          <div class="text-sm text-[var(--accent-gold)]">
+            0% interest for 12 months
+          </div>
+        </div>
+
+        <!-- Skill NFTs -->
+        <div class="feature-card liquid-glass reveal">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3">Skill NFTs</h3>
+          <p class="text-[var(--fg-secondary)] mb-6 flex-grow">
+            Earn blockchain-verified Skill NFTs as proof of competence. Tradeable credentials that hold real market value.
+          </p>
+          <div class="text-sm text-[var(--accent-gold)]">
+            Asset-backed learning
+          </div>
+        </div>
+
+        <!-- Tokenized Credits -->
+        <div class="feature-card liquid-glass reveal reveal-delay-1">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3">Tokenized Education Credits</h3>
+          <p class="text-[var(--fg-secondary)] mb-6 flex-grow">
+            Earn credits by learning, teaching, or contributing. Redeem for courses, mentorship, or convert to currency.
+          </p>
+          <div class="text-sm text-[var(--accent-gold)]">
+            Earn as you learn
+          </div>
+        </div>
+
+        <!-- Crowdfunded Pools -->
+        <div class="feature-card liquid-glass reveal reveal-delay-2">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl mb-3">Crowdfunded Learning Pools</h3>
+          <p class="text-[var(--fg-secondary)] mb-6 flex-grow">
+            Join community-funded pools for specific skills. When one succeeds, the pool grows for the next learner.
+          </p>
+          <div class="text-sm text-[var(--accent-gold)]">
+            Pay it forward
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Section -->
+  <section class="section">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="section-title reveal">Why ELSIE Funding is Different</h2>
+        <p class="section-subtitle reveal reveal-delay-1 mx-auto">
+          Compare traditional education financing with our revolutionary model.
+        </p>
+      </div>
+
+      <div class="liquid-glass-intense rounded-3xl overflow-hidden reveal">
+        <div class="overflow-x-auto">
+          <table class="comparison-table">
+            <thead>
+              <tr class="border-b border-[var(--glass-border)]">
+                <th class="text-[var(--fg-primary)] font-inter text-sm uppercase tracking-wider">Feature</th>
+                <th class="text-center">Traditional Loan</th>
+                <th class="text-center">ELSIE Funding</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-[var(--fg-secondary)]">Upfront Payment</td>
+                <td class="text-center"><span class="icon-x font-bold">Required</span></td>
+                <td class="text-center"><span class="icon-check font-bold text-[#4ade80]">Zero</span></td>
+              </tr>
+              <tr>
+                <td class="text-[var(--fg-secondary)]">Interest Rates</td>
+                <td class="text-center"><span class="icon-x font-bold text-[#f87171]">5-15%</span></td>
+                <td class="text-center"><span class="icon-check font-bold text-[#4ade80]">0%</span></td>
+              </tr>
+              <tr>
+                <td class="text-[var(--fg-secondary)]">Payment if Unemployed</td>
+                <td class="text-center"><span class="icon-x font-bold text-[#f87171]">Yes</span></td>
+                <td class="text-center"><span class="icon-check font-bold text-[#4ade80]">No</span></td>
+              </tr>
+              <tr>
+                <td class="text-[var(--fg-secondary)]">Credit Score Required</td>
+                <td class="text-center"><span class="icon-x font-bold text-[#f87171]">High</span></td>
+                <td class="text-center"><span class="icon-check font-bold text-[#4ade80]">None</span></td>
+              </tr>
+              <tr>
+                <td class="text-[var(--fg-secondary)]">Risk Assessment</td>
+                <td class="text-center">Financial History</td>
+                <td class="text-center text-[var(--accent-gold)]">AI Potential Score</td>
+              </tr>
+              <tr>
+                <td class="text-[var(--fg-secondary)]">Payment Cap</td>
+                <td class="text-center">No Limit</td>
+                <td class="text-center text-[var(--accent-gold)]">1.5x Tuition Max</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="section-title reveal">How Funding Works</h2>
+        <p class="section-subtitle reveal reveal-delay-1 mx-auto">
+          Three simple steps to fund your education
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="reveal liquid-glass rounded-3xl p-8 text-center float-element" style="animation-delay: 0s;">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-[var(--accent-gold)] to-[var(--accent-warm)] flex items-center justify-center text-[var(--bg-primary)] font-display text-2xl font-semibold">
+            1
+          </div>
+          <h3 class="font-display text-2xl mb-4">Apply</h3>
+          <p class="text-[var(--fg-secondary)]">
+            Complete your profile and let our AI assess your learning potential, not your credit score.
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-1 liquid-glass rounded-3xl p-8 text-center float-element" style="animation-delay: 0.5s;">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-[var(--accent-gold)] to-[var(--accent-warm)] flex items-center justify-center text-[var(--bg-primary)] font-display text-2xl font-semibold">
+            2
+          </div>
+          <h3 class="font-display text-2xl mb-4">Match</h3>
+          <p class="text-[var(--fg-secondary)]">
+            Get matched with the best funding option: ISA, scholarship, employer contract, or micro-loan.
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-2 liquid-glass rounded-3xl p-8 text-center float-element" style="animation-delay: 1s;">
+          <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-[var(--accent-gold)] to-[var(--accent-warm)] flex items-center justify-center text-[var(--bg-primary)] font-display text-2xl font-semibold">
+            3
+          </div>
+          <h3 class="font-display text-2xl mb-4">Learn</h3>
+          <p class="text-[var(--fg-secondary)]">
+            Start learning immediately. Payments begin only when you land a job and start earning.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="liquid-glass-intense rounded-3xl p-12 md:p-16">
+        <h2 class="section-title reveal">Ready to Invest in Yourself?</h2>
+        <p class="text-[var(--fg-secondary)] text-lg mb-10 reveal reveal-delay-1">
+          Calculate your personalized funding options in under 2 minutes.
+        </p>
+        <div class="reveal reveal-delay-2">
+          <button class="btn-primary text-lg py-4 px-8">
+            Check Your Eligibility
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="section py-16">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-12 mb-12">
+        <div>
+          <h3 class="font-display text-2xl text-[var(--accent-gold)] mb-4">ELSIE</h3>
+          <p class="text-[var(--fg-secondary)] text-sm">
+            The AI-powered learning ecosystem that adapts to you.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4">Platform</h4>
+          <ul class="space-y-2 text-sm text-[var(--fg-secondary)]">
+            <li><a href="index.html" class="hover:text-[var(--fg-primary)] transition-colors">Home</a></li>
+            <li><a href="index.html#features" class="hover:text-[var(--fg-primary)] transition-colors">Features</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors text-[var(--accent-gold)]">Funding</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Enterprise</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4">Resources</h4>
+          <ul class="space-y-2 text-sm text-[var(--fg-secondary)]">
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Documentation</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Blog</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Community</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Careers</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4">Connect</h4>
+          <ul class="space-y-2 text-sm text-[var(--fg-secondary)]">
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Twitter</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">LinkedIn</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">GitHub</a></li>
+            <li><a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-[var(--glass-border)] pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-sm text-[var(--fg-secondary)]">
+          2025 ELSIE. All rights reserved.
+        </p>
+        <div class="flex gap-6 text-sm text-[var(--fg-secondary)]">
+          <a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Privacy</a>
+          <a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Terms</a>
+          <a href="#" class="hover:text-[var(--fg-primary)] transition-colors">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize variables first
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navbar = document.getElementById('navbar');
+
+    // Hamburger Menu Toggle
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    });
+
+    // Mobile Menu Links
+    document.querySelectorAll('.mobile-menu-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Keyboard support for hamburger
+    hamburger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        hamburger.click();
+      }
+    });
+
+    // Scroll Effects
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Intersection Observer for Reveal Animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    // Observe all reveal elements
+    document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Counter Animation
+    function animateCounters() {
+      const counters = document.querySelectorAll('.stat-number');
+      
+      counters.forEach(counter => {
+        const target = parseInt(counter.dataset.count);
+        const duration = 2000;
+        const start = performance.now();
+        
+        function update(currentTime) {
+          const elapsed = currentTime - start;
+          const progress = Math.min(elapsed / duration, 1);
+          
+          const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+          const current = Math.floor(easeOutQuart * target);
+          
+          counter.textContent = current + (target >= 50 ? '+' : '');
+          
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          }
+        }
+        
+        requestAnimationFrame(update);
+      });
+    }
+
+    // Trigger counter animation when stats section is visible
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounters();
+          statsObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+
+    const statsSection = document.querySelector('.stat-number');
+    if (statsSection) {
+      statsObserver.observe(statsSection.parentElement.parentElement);
+    }
+
+    // Parallax effect for orbs
+    document.addEventListener('mousemove', (e) => {
+      const orbs = document.querySelectorAll('.orb');
+      const x = e.clientX / window.innerWidth;
+      const y = e.clientY / window.innerHeight;
+      
+      orbs.forEach((orb, index) => {
+        const speed = (index + 1) * 20;
+        const xOffset = (x - 0.5) * speed;
+        const yOffset = (y - 0.5) * speed;
+        orb.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Reduced motion check
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (prefersReducedMotion.matches) {
+      document.querySelectorAll('.orb, .float-element').forEach(el => {
+        el.style.animation = 'none';
+      });
+    }
+  </script>
+</body>
+</html>
